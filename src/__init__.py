@@ -160,6 +160,28 @@ wdiv6_list = ['#581907', '#5b1c0b', '#5e1f0e', '#612211', '#652514', '#682716',
               '#3c538f', '#38508c', '#354d89', '#314a86', '#2e4883', '#2a4580',
               '#26427d', '#233f7a', '#1f3d77', '#1b3a74', '#163771', '#12356e',
               '#0c326b', '#063068', '#002d65']
+wdiv7_list = ['#432a00', '#462d03', '#492f05', '#4c3208', '#4f340a', '#52370c',
+              '#553a0e', '#583d10', '#5b3f13', '#5e4215', '#614517', '#644819',
+              '#684a1b', '#6b4d1e', '#6e5020', '#715322', '#745625', '#785927',
+              '#7b5c29', '#7e5e2c', '#81612e', '#846431', '#886734', '#8b6a36',
+              '#8e6d39', '#91703c', '#95733f', '#987642', '#9b7945', '#9e7d48',
+              '#a1804b', '#a5834e', '#a88651', '#ab8954', '#ae8c58', '#b18f5b',
+              '#b4935e', '#b89662', '#bb9966', '#be9c69', '#c1a06d', '#c4a371',
+              '#c7a675', '#caaa79', '#cdad7d', '#d0b082', '#d3b486', '#d6b78a',
+              '#d8ba8f', '#dbbe94', '#dec199', '#e0c59e', '#e3c8a3', '#e5cca9',
+              '#e8cfae', '#ead3b4', '#ecd7ba', '#eedac0', '#f0dec7', '#f1e2ce',
+              '#f3e5d5', '#f4e9dc', '#f4ede4', '#f5f1ec', '#f5f5f5', '#f3f1f5',
+              '#f1ecf5', '#efe8f5', '#ede4f4', '#ebe0f3', '#e8dcf2', '#e6d8f0',
+              '#e3d4ef', '#e1d0ed', '#deccec', '#dbc9ea', '#d9c5e8', '#d6c1e6',
+              '#d3bde4', '#d0bae2', '#cdb6df', '#cab3dd', '#c7afda', '#c4abd8',
+              '#c1a8d5', '#bea4d3', '#bba1d0', '#b89ece', '#b59acb', '#b297c8',
+              '#af93c5', '#ac90c3', '#a98dc0', '#a68abd', '#a386ba', '#a083b7',
+              '#9c80b4', '#997db1', '#9679ae', '#9376ab', '#9073a8', '#8d70a5',
+              '#8a6da2', '#876a9f', '#84679c', '#806499', '#7d6196', '#7a5e93',
+              '#775b90', '#74588d', '#71558a', '#6e5287', '#6b4f84', '#684c81',
+              '#65497e', '#62467b', '#5f4478', '#5c4175', '#593e72', '#563b6f',
+              '#53386c', '#503669', '#4d3366', '#4a3063', '#472d60', '#442b5d',
+              '#41285a', '#3f2657', '#3c2354']
 
 vabcb = mpl_c.LinearSegmentedColormap.from_list( 'vabcb', vabcb_list )
 vabcb_r = mpl_c.LinearSegmentedColormap.from_list( 'vabcb_r', vabcb_list[::-1] )
@@ -178,6 +200,8 @@ wdiv5 = mpl_c.LinearSegmentedColormap.from_list( 'wdiv5', wdiv5_list )
 wdiv5_r = mpl_c.LinearSegmentedColormap.from_list( 'wdiv5_r', wdiv5_list[::-1] )
 wdiv6 = mpl_c.LinearSegmentedColormap.from_list( 'wdiv6', wdiv6_list )
 wdiv6_r = mpl_c.LinearSegmentedColormap.from_list( 'wdiv6_r', wdiv6_list[::-1] )
+wdiv7 = mpl_c.LinearSegmentedColormap.from_list( 'wdiv7', wdiv7_list )
+wdiv7_r = mpl_c.LinearSegmentedColormap.from_list( 'wdiv7_r', wdiv7_list[::-1] )
 
 bdiv0_list = \
 ['#fcdc64', '#fcd664', '#fcd163', '#fbcc62', '#fbc662', '#fac161', '#f8bc5f',
