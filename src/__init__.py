@@ -1451,6 +1451,19 @@ def invert_lightness( colors ):
     final = [1.-0.5*(G+B), 1.-0.5*(R+B), 1.-0.5*(R+G), A]
     return np.array(final).T.reshape(shape)
 
+def normalize_lightness_single( rgba, lightness=0.5 ):
+    import colorsys
+    r, g, b, a = rgba
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    l = lightness
+    r_new, g_new, b_new = colorsys.hls_to_rgb(h, l, s)
+    return (r_new, g_new, b_new, a)
+
+def normalize_lightness( cmap, lightness=0.5, ncolors=512 ):
+    colors = cmap(np.linspace(0,1,ncolors))
+    return mpl_c.LinearSegmentedColormap.from_list( 'normalized',
+                            [normalize_lightness_single(c, lightness) for c in colors] )
+
 def stretch_center( cmap, fac, use_hyper=False, inv_l=False, endpoint=1.0, compress=False ):
     funs = (np.arctan, np.tan)
     if use_hyper:
