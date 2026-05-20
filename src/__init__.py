@@ -1499,12 +1499,14 @@ def export_gpl( cmap, file, num=128 ):
 def export_tex( cmap, file, num=128 ):
     x = np.linspace(0,1,num)
     colors = cmap(x)
+    ndecimals = len(str(num-1))
     with open(file, "w") as f:
         f.write("%% LaTeX Palette %s-%i\n" % (cmap.name, num))
         f.write("% requires \\usepackage{xcolor}\n")
         f.write("% created by fancymaps\n")
         for i, c in enumerate(colors):
-            f.write('\\definecolor{%s-%i}{HTML}{%s}\n' % (cmap.name,i,mpl_c.to_hex(c)[1:]))
+            f.write(('\\definecolor{%s-%0' + str(ndecimals) + 'd}{HTML}{%s}\n') \
+                    % (cmap.name,i,mpl_c.to_hex(c)[1:]))
 
 def complex_cmap_factory( periodic_cmap ):
     def complex_cmap( ary, cpow=1.0, absmax=None, absmin=None, logabs=False ):
