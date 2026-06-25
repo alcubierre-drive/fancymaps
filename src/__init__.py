@@ -1441,6 +1441,30 @@ ybm_list = [[x/255. for x in c] for c in ybm_list_]
 ybm = mpl_c.LinearSegmentedColormap.from_list('ybm', ybm_list)
 ybm_r = mpl_c.LinearSegmentedColormap.from_list('ybm_r', ybm_list[::-1])
 
+CET_C6_rdbu_list = [
+ '#910000', '#950201', '#990502', '#9e0703', '#a20904', '#a70c06', '#ab0e07',
+ '#b01108', '#b41309', '#b9150a', '#bd180b', '#c21a0d', '#c61d0e', '#cb1f0f',
+ '#cf2110', '#d42411', '#d82612', '#dd2813', '#e12b15', '#e62d16', '#ea3017',
+ '#ef3218', '#f33519', '#f63a1e', '#f74228', '#f74a31', '#f75139', '#f85841',
+ '#f85e48', '#f8644f', '#f86a55', '#f96f5b', '#f97562', '#f97a68', '#f97f6d',
+ '#f98473', '#fa8978', '#fa8e7e', '#fa9283', '#fa9788', '#fb9b8e', '#fba093',
+ '#fba498', '#fba99d', '#fbada2', '#fcb1a7', '#fcb6ab', '#fcbab0', '#fcbeb5',
+ '#fcc2ba', '#fcc6bf', '#fdcbc3', '#fdcfc8', '#fdd3cd', '#fdd7d1', '#fddbd6',
+ '#fedfdb', '#fee3df', '#fee7e4', '#feebe8', '#feefed', '#fef3f1', '#fff7f6',
+ '#fffbfa', '#ffffff', '#f4fefe', '#e8fdfd', '#dcfbfc', '#d0fafa', '#c3f9f9',
+ '#b6f7f8', '#a8f6f7', '#9af4f5', '#8bf3f4', '#7af1f2', '#69eff1', '#56edef',
+ '#41ebed', '#29e8ea', '#24e5e7', '#24e2e4', '#23dee0', '#23dbdd', '#22d7d9',
+ '#22d4d6', '#21d0d3', '#20cdcf', '#20c9cc', '#1fc6c9', '#1fc3c5', '#1ebfc2',
+ '#1dbcbf', '#1db9bb', '#1cb5b8', '#1cb2b5', '#1bafb1', '#1babae', '#1aa8ab',
+ '#19a5a8', '#19a1a5', '#189ea1', '#189b9e', '#17989b', '#179598', '#169195',
+ '#158e91', '#158b8e', '#14888b', '#148588', '#138185', '#137e82', '#127b7f',
+ '#12787c', '#117579', '#117276', '#106f73', '#106c70', '#0f696d', '#0f666a',
+ '#0e6367', '#0e6064', '#0d5d61', '#0c5a5e', '#0c575b', '#0b5458', '#0b5155',
+ '#0a4e53', '#0a4b50', '#09494d'
+]
+CET_C6_rdbu   = mpl_c.LinearSegmentedColormap.from_list('CET_C6_rdbu',   CET_C6_rdbu_list)
+CET_C6_rdbu_r = mpl_c.LinearSegmentedColormap.from_list('CET_C6_rdbu_r', CET_C6_rdbu_list[::-1])
+
 def invert_lightness( colors ):
     shape = colors.shape
     C = colors.reshape((-1,shape[-1]))
