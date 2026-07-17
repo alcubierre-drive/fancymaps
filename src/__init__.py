@@ -1508,29 +1508,31 @@ def cut_cmap( cmap, start=0.0, end=1.0, invert=False ):
     colors = cmap(x)
     return mpl_c.LinearSegmentedColormap.from_list( 'CmapCustom', colors )
 
-def export_gpl( cmap, file, num=128 ):
+def export_gpl( cmap, file, num=128, name=None ):
     x = np.linspace(0,1,num)
     colors = cmap(x)
+    if name is None: name = cmap.name
     with open(file, "w") as f:
         f.write("GIMP Palette\n")
-        f.write("Name: %s-%i\n" % (cmap.name, num))
+        f.write("Name: %s-%i\n" % (name, num))
         f.write("# created by fancymaps\n")
         for i, c in enumerate(colors):
             ch = mpl_c.to_hex(c)
             cr, cg, cb = int(ch[1:3],16), int(ch[3:5],16), int(ch[5:7],16)
-            f.write( '%i %i %i %s-%i\n' % (cr,cg,cb,cmap.name,i) )
+            f.write( '%i %i %i %s-%i\n' % (cr,cg,cb,name,i) )
 
-def export_tex( cmap, file, num=128 ):
+def export_tex( cmap, file, num=128, name=None ):
     x = np.linspace(0,1,num)
     colors = cmap(x)
     ndecimals = len(str(num-1))
+    if name is None: name = cmap.name
     with open(file, "w") as f:
-        f.write("%% LaTeX Palette %s-%i\n" % (cmap.name, num))
+        f.write("%% LaTeX Palette %s-%i\n" % (name, num))
         f.write("% requires \\usepackage{xcolor}\n")
         f.write("% created by fancymaps\n")
         for i, c in enumerate(colors):
             f.write(('\\definecolor{%s-%0' + str(ndecimals) + 'd}{HTML}{%s}\n') \
-                    % (cmap.name,i,mpl_c.to_hex(c)[1:]))
+                    % (name,i,mpl_c.to_hex(c)[1:]))
 
 def complex_cmap_factory( periodic_cmap ):
     def complex_cmap( ary, cpow=1.0, absmax=None, absmin=None, logabs=False ):
