@@ -1465,6 +1465,23 @@ CET_C6_rdbu_list = [
 CET_C6_rdbu   = mpl_c.LinearSegmentedColormap.from_list('CET_C6_rdbu',   CET_C6_rdbu_list)
 CET_C6_rdbu_r = mpl_c.LinearSegmentedColormap.from_list('CET_C6_rdbu_r', CET_C6_rdbu_list[::-1])
 
+PuPi_list = [
+ '#ffffff', '#fffafb', '#fff6f7', '#fff1f3', '#ffecef', '#ffe7ec', '#ffe3e8',
+ '#ffdee4', '#ffd9e0', '#ffd4dc', '#ffcfd8', '#ffcbd4', '#ffc6d0', '#ffc1cc',
+ '#febccb', '#fcb7ca', '#fab2ca', '#f9aeca', '#f7a9ca', '#f6a4c9', '#f49fc9',
+ '#f29ac9', '#f195c8', '#ef90c8', '#ed8bc8', '#ec86c7', '#ea81c7', '#e87cc7',
+ '#e676c6', '#e571c6', '#e36cc6', '#e166c5', '#df60c5', '#dd5ac5', '#db54c4',
+ '#d94ec4', '#d747c3', '#d541c3', '#d239c3', '#d032c2', '#cd29c2', '#ca20c1',
+ '#c615c0', '#c209c0', '#bd00bd', '#b800b8', '#b300b3', '#ae00ae', '#a900a9',
+ '#a400a4', '#9e009e', '#990099', '#940094', '#900090', '#8b008b', '#860086',
+ '#810081', '#7c007c', '#770077', '#720072', '#6e006e', '#690069', '#640064',
+ '#600060', '#5b005b', '#570057', '#520052', '#4e004e', '#490049', '#450045',
+ '#400040', '#3c003c', '#380038', '#340034', '#300030', '#2b002b', '#260026',
+ '#200020', '#190019', '#0f000f', '#000000'
+]
+PuPi   = mpl_c.LinearSegmentedColormap.from_list('PuPi',   PuPi_list)
+PuPi_r = mpl_c.LinearSegmentedColormap.from_list('PuPi_r', PuPi_list[::-1])
+
 def invert_lightness( colors ):
     shape = colors.shape
     C = colors.reshape((-1,shape[-1]))
