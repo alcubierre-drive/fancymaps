@@ -1482,6 +1482,16 @@ PuPi_list = [
 PuPi   = mpl_c.LinearSegmentedColormap.from_list('PuPi',   PuPi_list)
 PuPi_r = mpl_c.LinearSegmentedColormap.from_list('PuPi_r', PuPi_list[::-1])
 
+
+ruby_list = ['#000000', '#170802', '#240e04', '#301207', '#3e1409', '#4b170c',
+             '#59190d', '#671b0f', '#751c11', '#841e12', '#931f14', '#a12117',
+             '#b0221b', '#bf2520', '#cc2a29', '#d03c48', '#d74858', '#de5466',
+             '#e36073', '#e86d7f', '#ed798b', '#f18596', '#f491a1', '#f79dac',
+             '#f9aab7', '#fbb6c2', '#fdc2cc', '#feced6', '#ffdae1', '#ffe7eb',
+             '#fff3f5', '#ffffff']
+ruby   = mpl_c.LinearSegmentedColormap.from_list('ruby', ruby_list)
+ruby_r = mpl_c.LinearSegmentedColormap.from_list('ruby', ruby_list[::-1])
+
 def invert_lightness( colors ):
     shape = colors.shape
     C = colors.reshape((-1,shape[-1]))
@@ -1550,6 +1560,22 @@ def export_tex( cmap, file, num=128, name=None ):
         for i, c in enumerate(colors):
             f.write(('\\definecolor{%s-%0' + str(ndecimals) + 'd}{HTML}{%s}\n') \
                     % (name,i,mpl_c.to_hex(c)[1:]))
+
+def export_C( cmap, file, num=128, name=None, decl="" ):
+    x = np.linspace(0,1,num)
+    colors = cmap(x)
+    ndecimals = len(str(num-1))
+    if name is None: name = cmap.name
+    with open(file, "w") as f:
+        f.write("// C Palette %s-%i\n" % (name, num))
+        f.write("// created by fancymaps\n")
+        f.write("%sunsigned char %s[][4] = {\n" % (decl, name))
+        for c in colors:
+            f.write( "    {" )
+            for r in mpl_c.to_rgba(c):
+                f.write( "%3i, " % round(r*255.) )
+            f.write( "},\n" )
+        f.write("};\n")
 
 def complex_cmap_factory( periodic_cmap ):
     def complex_cmap( ary, cpow=1.0, absmax=None, absmin=None, logabs=False ):
